@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-ink: #000000;
+  --color-ink-soft: #666666;
+  --color-ink-muted: #999999;
+  --color-border: #E5E5E5;
+  --color-accent: #000000;
+  --color-background: #FAFAFA;
+  --color-foreground: #000000;
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-inter);
+  --radius-card: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FAFAFA;
+  color: #000000;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-cormorant), 'Georgia', serif;
+}
+
+.pose-name {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.verbal-cue {
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #666666;
+}
+
+.tag-pill {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.section-label {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  color: #999999;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.card-divider {
+  border-top: 1px solid #E5E5E5;
+  margin: 12px 0;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }
